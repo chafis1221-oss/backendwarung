@@ -1,0 +1,11 @@
+[Unit]
+Description=Pantau perubahan data warung-catalog untuk backup
+
+[Path]
+PathModified=/mnt/storage/warung-catalog/data/catalog.db
+PathModified=/mnt/storage/warung-catalog/data/catalog.db-wal
+PathModified=/mnt/storage/warung-catalog/data/images
+Unit=warung-catalog-backup.service
+
+[Install]
+WantedBy=paths.target

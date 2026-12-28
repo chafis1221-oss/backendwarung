@@ -1,0 +1,7 @@
+[Unit]
+Description=Backup database dan gambar warung-catalog ke /mnt/storage dan /root
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/mnt/storage/warung-catalog/scripts/backup-trigger.sh

@@ -1,0 +1,34 @@
+[Unit]
+Description=Warung Catalog Backend (Node/TypeScript + SQLite)
+After=network.target
+
+[Service]
+Type=simple
+User=warung
+Group=warung
+WorkingDirectory=/mnt/storage/warung-catalog
+Environment=NODE_ENV=production
+EnvironmentFile=-/mnt/storage/warung-catalog/.env
+ExecStart=/usr/bin/node /mnt/storage/warung-catalog/dist/server.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+StandardOutput=journal
+StandardError=journal
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/mnt/storage/warung-catalog/data
+UMask=0022
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
